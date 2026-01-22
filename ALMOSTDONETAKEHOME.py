@@ -616,6 +616,34 @@ def change_background_to_blue():
     homeButtonBackgroundTwo.config(bg="#081552")
     homeButtonBackgroundThree.config(bg="#081552")
     
+    prefferredBackgroundColor = "blue"
+    
+    db = None
+    cursor = None
+    try:
+        db = mysql.connector.connect(host="localhost", user="root", password="0101", database="task_database")
+        cursor = db.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS preferredcolor (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                preferredcolor VARCHAR(50)
+            )
+        """)
+        cursor.execute("SELECT preferredcolor FROM preferredcolor WHERE id=1")
+        row = cursor.fetchone()
+        if row:
+            preferredBackgroundColor = row[0]
+        else:
+            cursor.execute("INSERT INTO preferredcolor (id, preferredcolor) VALUES (1, %s)", ("blue",))
+            db.commit()
+    except mysql.connector.Error as e:
+        print("DB error:", e)
+    finally:
+        if cursor:
+            cursor.close()
+        if db and db.is_connected():
+            db.close()
+    
 
 def change_background_to_red():
     global bg1
@@ -662,6 +690,34 @@ def change_background_to_red():
     homeButtonBackgroundOne.config(bg="#470101")
     homeButtonBackgroundTwo.config(bg="#470101")
     homeButtonBackgroundThree.config(bg="#470101")
+    
+    prefferredBackgroundColor = "red"
+    
+    db = None
+    cursor = None
+    try:
+        db = mysql.connector.connect(host="localhost", user="root", password="0101", database="task_database")
+        cursor = db.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS preferredcolor (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                preferredcolor VARCHAR(50)
+            )
+        """)
+        cursor.execute("SELECT preferredcolor FROM preferredcolor WHERE id=1")
+        row = cursor.fetchone()
+        if row:
+            preferredBackgroundColor = row[0]
+        else:
+            cursor.execute("INSERT INTO preferredcolor (id, preferredcolor) VALUES (1, %s)", ("red",))
+            db.commit()
+    except mysql.connector.Error as e:
+        print("DB error:", e)
+    finally:
+        if cursor:
+            cursor.close()
+        if db and db.is_connected():
+            db.close()
 
 def change_background_to_green():
     global bg1
@@ -708,6 +764,34 @@ def change_background_to_green():
     homeButtonBackgroundOne.config(bg="#01470A")
     homeButtonBackgroundTwo.config(bg="#01470A")
     homeButtonBackgroundThree.config(bg="#01470A")
+    
+    prefferredBackgroundColor = "green"
+    
+    db = None
+    cursor = None
+    try:
+        db = mysql.connector.connect(host="localhost", user="root", password="0101", database="task_database")
+        cursor = db.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS preferredcolor (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                preferredcolor VARCHAR(50)
+            )
+        """)
+        cursor.execute("SELECT preferredcolor FROM preferredcolor WHERE id=1")
+        row = cursor.fetchone()
+        if row:
+            preferredBackgroundColor = row[0]
+        else:
+            cursor.execute("INSERT INTO preferredcolor (id, preferredcolor) VALUES (1, %s)", ("green",))
+            db.commit()
+    except mysql.connector.Error as e:
+        print("DB error:", e)
+    finally:
+        if cursor:
+            cursor.close()
+        if db and db.is_connected():
+            db.close()
 
 def change_background_to_purple():
     global bg1
@@ -746,6 +830,8 @@ def change_background_to_purple():
                     widget.config(bg="#9d8dc8")
             except Exception:
                 pass
+    
+
     exitButton.config(bg="#7A0303")
     betAmountLabel.config(bg="#2D0147")
     homeButtonOne.config(bg="#2D0147")
@@ -755,17 +841,67 @@ def change_background_to_purple():
     homeButtonBackgroundTwo.config(bg="#2D0147")
     homeButtonBackgroundThree.config(bg="#2D0147")
     
+    prefferredBackgroundColor = "purple"
     
-
+    db = None
+    cursor = None
+    try:
+        db = mysql.connector.connect(host="localhost", user="root", password="0101", database="task_database")
+        cursor = db.cursor()
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS preferredcolor (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                preferredcolor VARCHAR(50)
+            )
+        """)
+        cursor.execute("SELECT preferredcolor FROM preferredcolor WHERE id=1")
+        row = cursor.fetchone()
+        if row:
+            preferredBackgroundColor = row[0]
+        else:
+            cursor.execute("INSERT INTO preferredcolor (id, preferredcolor) VALUES (1, %s)", ("purple",))
+            db.commit()
+    except mysql.connector.Error as e:
+        print("DB error:", e)
+    finally:
+        if cursor:
+            cursor.close()
+        if db and db.is_connected():
+            db.close()
+    
 preferredBackgroundColor = ""
-if preferredBackgroundColor == "blue":
-    change_background_to_blue()
-if preferredBackgroundColor == "red":
-    change_background_to_red()
-if preferredBackgroundColor == "green":
-    change_background_to_green()
-if preferredBackgroundColor == "purple":
-    change_background_to_purple()
+
+db = None
+cursor = None
+try:
+    db = mysql.connector.connect(host="localhost", user="root", password="0101", database="task_database")
+    cursor = db.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS preferredcolor (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            preferredcolor VARCHAR(50)
+        )
+    """)
+    cursor.execute("SELECT preferredcolor FROM preferredcolor WHERE id=1")
+    row = cursor.fetchone()
+    if row:
+        preferredBackgroundColor = row[0]
+        if preferredBackgroundColor == "blue":
+            change_background_to_blue()
+        elif preferredBackgroundColor == "red":
+            change_background_to_red()
+        elif preferredBackgroundColor == "green":
+            change_background_to_green()
+        elif preferredBackgroundColor == "purple":
+            change_background_to_purple()
+except mysql.connector.Error as e:
+    print("DB error:", e)
+finally:
+    if cursor:
+        cursor.close()
+    if db and db.is_connected():
+        db.close()
+
 
 blueBackgroundButton = tk.Button(settingsFrameBorder, text="Blue", bg="#475769", fg="#FFFFFF", command=change_background_to_blue, height = 1, width=10, font=("Rethink Sans", 15), borderwidth=0, highlightthickness=0)
 blueBackgroundButton.place(x=100,y=150)
