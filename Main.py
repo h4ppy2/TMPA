@@ -1,3 +1,4 @@
+#// Importing Libraries
 import tkinter as tk
 from tkinter import *
 from tkinter.font import Font
@@ -9,12 +10,14 @@ import asyncio
 import random
 import mysql.connector
 
+#// Main Frame Creation
 mainFrame = tk.Tk()
 mainFrame.title("TMPA")
 
 root = tk.Frame(mainFrame)
 root.place(relx=0,rely=0,relwidth=1,relheight=1)
 
+#// Fullscreen Setup
 screen_width = mainFrame.winfo_screenwidth()
 screen_height = mainFrame.winfo_screenheight()
 mainFrame.geometry(f"{screen_width}x{screen_height}")
@@ -33,12 +36,13 @@ bigFont = "Rethink Sans"
 nextfont = "arial"
 lastfont = "gill sans"
 
+#// Title Labels
 titleLabelOne = tk.Label(root, text="Task Manager", height=1, width = 12, bg="#617291", fg="#FFFFFF", font=("Rethink Sans", 30))
 titleLabelOne.place(x=276,y=350)
 titleLabelTwo = tk.Label(root, text="Planning Application", height=1, width = 17, bg="#617291", fg="#FFFFFF", font=("Rethink Sans", 30))
 titleLabelTwo.place(x=276,y=405)
 
-#Button Click Home
+#// Button Click Home
 def home_button_click():
     root.tkraise()
     
@@ -59,6 +63,7 @@ homeButtonOne.place(x=5,y=10)
 createTaskLabel = tk.Label(createTasksFrame, height=1, width=10, fg="#FFFFFF", bg="#617291", text="Create Task", font=("Rethink Sans",23))
 createTaskLabel.place(x=300,y=250)
 
+#// Task Input Variables and Functions
 nameVar = StringVar()
 descVar = StringVar()
 dateVar = StringVar()
@@ -72,6 +77,7 @@ savedNameVar.set(False)
 savedDateVar = BooleanVar()
 savedDateVar.set(False)
 
+#// Task Input Labels, Entries, and Buttons
 def on_submit_task_name():
     nameVar.set(taskNameInput.get())
     tempNameVar.set(taskNameInput.get())
@@ -89,6 +95,7 @@ def on_submit_task_date():
     tempDateVar.set(taskDateInput.get())
     taskDateInput.delete(0, 'end')
     savedDateVar.set(True)
+
 
 taskNameLabel = tk.Label(createTasksFrame, height=1, width=10, fg="#FFFFFF", bg="#617291", text="Task Name", font=("Rethink Sans",15))
 taskNameLabel.place(x=300,y=350)
@@ -135,6 +142,7 @@ amountOfTasksVar = IntVar()
 amountOfTasksVar.set(0)
 dataArray = [[]]
 
+#// Final Submit Button Function
 def on_click_final():
     
     db = None
@@ -162,7 +170,7 @@ def on_click_final():
         global dataArray
         dataArray.clear()
         dataArray.append([]) 
-
+        #// Repopulate scrolling frame
         try:
             for w in scrollingframe.winfo_children():
                 w.destroy()
@@ -181,7 +189,7 @@ def on_click_final():
     finally:
         if db and db.is_connected():
             db.close()
-
+    # Append to data array and create button in scrolling frame
     dataArray.append([tempNameVar.get(), tempDescVar.get(), tempDateVar.get()])
     task_index = len(dataArray) - 1
     customtkinter.CTkButton(scrollingframe, text=tempNameVar.get(), font=("Rethink Sans", 15), width=300, height=15, command=lambda idx=task_index: view_task_details(idx)).pack(pady=5)
@@ -229,6 +237,7 @@ dateFinal.place(x=5,y=245)
 current_task_index = IntVar()
 current_task_index.set(0)
 
+#// View Task Details Function
 def view_task_details(task_index):
     current_task_index.set(task_index)
     
@@ -240,10 +249,11 @@ def view_task_details(task_index):
         nameFinal.config(text="Task not found")
         descFinal.config(text="Task Description: ")
         dateFinal.config(text="Task Date: ")
-
+#// Complete Task Function
 def complete_task():
     task_index = current_task_index.get()
     if 0 <= task_index < len(dataArray):
+        # Delete task from database
         task = dataArray[task_index]
         db = None
         try:
@@ -259,7 +269,7 @@ def complete_task():
         finally:
             if db and db.is_connected():
                 db.close()
-
+        # Remove task from data array and update UI
         del dataArray[task_index]
         current_task_index.set(max(0, task_index - 1))
         for widget in scrollingframe.winfo_children():
@@ -273,6 +283,7 @@ def complete_task():
         tokenVar.set(tokenVar.get()+1)
         db = None
         try:
+            # Save tokens to database
             db = mysql.connector.connect(host="localhost", user="root", password="0101", database="task_database")
             cursor = db.cursor()
             cursor.execute("""
@@ -318,6 +329,7 @@ homeButtonThree.place(x=5,y=10)
 
 tokenVar = IntVar()
 tokenVar.set(0)
+#// Functions to Save and Load Tokens from Database
 def _save_tokens_to_db():
     db = None
     try:
@@ -341,6 +353,7 @@ def _save_tokens_to_db():
         if db and db.is_connected():
             db.close()
 
+#// Functions to Save and Load Tokens from Database
 def _load_tokens_from_db():
     db = None
     try:
@@ -369,6 +382,7 @@ def _load_tokens_from_db():
 _load_tokens_from_db()
 tokenVar.trace_add("write", lambda *args: _save_tokens_to_db())
 
+#// Rewards Frame Widgets
 tokenLabel = tk.Label(rewardsFrame, text="Tokens:", height=1, width=9, bg="#6F7E8F", fg="#FFD000", font=("Rethink Sans", 23))
 tokenLabel.place(x=1620,y=13)
 tokenAmount = tk.Label(rewardsFrame, textvariable=tokenVar, height=1, width=3, bg="#6F7E8F", fg="#FFD000", font=("Rethink Sans", 23))
@@ -411,6 +425,7 @@ betAmountLabel.place(x=500,y=600)
 betAmountEntry = tk.Entry(rewardsFrame, width=5, fg="#FFFFFF", bg="#081552", textvariable=betAmountVar, font=("Rethink Sans",17),borderwidth=0, highlightthickness=0, justify="center")
 betAmountEntry.place(x=665,y=600)
 
+#// Spin Slots Function
 def spin_slots():
     if tokenVar.get()<=0:
         return
@@ -440,6 +455,7 @@ def on_button_click_create():
     createTasksFrame.tkraise()
     mainFrame.title("Create Task")
     
+#// Load tasks from DB
 def on_button_click_view():
     viewTasksFrame.tkraise()
     mainFrame.title("View Tasks")
@@ -484,13 +500,16 @@ def on_button_click_view():
         if db and db.is_connected():
             db.close()
     
+#// Raise Rewards Frame
 def on_button_click_reward():
     rewardsFrame.tkraise()
     mainFrame.title("Rewards")
 
+#// Raise Settings Frame
 def on_button_click_settings():
    settingsFrame.tkraise()
 
+#// Home Buttons on Main Frame
 borderBackground = tk.Canvas(root, height=53,width=162,bg="#FFFFFF")
 borderBackground.place(x=screen_width/2 - 686,y=499)
 extraBackground = tk.Canvas(root, height=56,width=164,bg="#020E53")
@@ -506,6 +525,7 @@ createTasksButton = tk.Button(root,
 createTasksButton.configure(height=1,width=10)
 createTasksButton.place(x=screen_width/2 - 685,y=500)
 
+#// View Tasks Button
 borderBackground = tk.Canvas(root, height=53,width=162,bg="#FFFFFF")
 borderBackground.place(x=screen_width/2 - 486,y=499)
 extraBackground = tk.Canvas(root, height=56,width=164,bg="#020E53")
@@ -521,6 +541,7 @@ viewTasksButton = tk.Button(root,
 viewTasksButton.configure(height=1,width=10)
 viewTasksButton.place(x=screen_width/2 - 485,y=500)
 
+#// View Tasks Button
 borderBackground = tk.Canvas(root, height=53,width=162,bg="#FFFFFF")
 borderBackground.place(x=screen_width/2 - 286,y=499)
 extraBackground = tk.Canvas(root, height=56,width=164,bg="#020E53")
@@ -536,6 +557,7 @@ rewardsButton = tk.Button(root,
 rewardsButton.configure(height=1,width=10)
 rewardsButton.place(x=screen_width/2 - 285,y=500)
 
+#// Settings Button
 borderBackground = tk.Canvas(root, height=53,width=162,bg="#FFFFFF")
 borderBackground.place(x=1667,y=5)
 extraBackground = tk.Canvas(root, height=56,width=164,bg="#020E53")
@@ -560,6 +582,7 @@ settingsFrameBorder = tk.Frame(settingsFrame, height=500, width=800)
 settingsFrameBorder.place(x=2.5,y=2.5)
 settingsFrameBorder.config(bg="#838da7")
 
+#// Settings Frame Widgets
 settingsBar = tk.Canvas(settingsFrameBorder,bg="#6F7E8F",height=60, width=1750, highlightbackground="#343842")
 settingsBar.place(x=-5,y=-2)
 settingsLabel = tk.Label(settingsBar,text="Settings", bg="#6F7E8F", fg="#FFFFFF", font=("Rethink Sans", 25))
@@ -570,6 +593,7 @@ exitButton.place(x=755,y=9)
 backgroundColorLabel = tk.Label(settingsFrameBorder, text="Background Color:", bg="#020E53", fg="#FFFFFF", font=("Rethink Sans", 21))
 backgroundColorLabel.place(x=100,y=100)
 
+#// Change Background Color Buttons
 def change_background_to_blue():
     global bg1
     try:
@@ -581,6 +605,7 @@ def change_background_to_blue():
 
     for frame in (root, createTasksFrame, viewTasksFrame, rewardsFrame, settingsFrame, taskView, taskFinal):
         for widget in frame.winfo_children():
+            #// Update background images and colors
             try:
                 if isinstance(widget, tk.Label) and widget.cget("image"):
                     widget.config(image=new_bg)
@@ -615,7 +640,8 @@ def change_background_to_blue():
     homeButtonBackgroundOne.config(bg="#081552")
     homeButtonBackgroundTwo.config(bg="#081552")
     homeButtonBackgroundThree.config(bg="#081552")
-    
+
+    #// Update preferred background color in database
     prefferredBackgroundColor = "blue"
     
     db = None
@@ -644,7 +670,7 @@ def change_background_to_blue():
         if db and db.is_connected():
             db.close()
     
-
+#// Change Background Color to Red
 def change_background_to_red():
     global bg1
     try:
@@ -719,6 +745,7 @@ def change_background_to_red():
         if db and db.is_connected():
             db.close()
 
+#// Change Background Color to Green
 def change_background_to_green():
     global bg1
     try:
@@ -793,6 +820,7 @@ def change_background_to_green():
         if db and db.is_connected():
             db.close()
 
+#// Change Background Color to Purple
 def change_background_to_purple():
     global bg1
     try:
@@ -869,8 +897,10 @@ def change_background_to_purple():
         if db and db.is_connected():
             db.close()
     
+#// Load Preferred Background Color Variable
 preferredBackgroundColor = ""
 
+#// Load Preferred Background Color from Database on Startup
 db = None
 cursor = None
 try:
@@ -902,7 +932,7 @@ finally:
     if db and db.is_connected():
         db.close()
 
-
+#// Background Color Buttons
 blueBackgroundButton = tk.Button(settingsFrameBorder, text="Blue", bg="#475769", fg="#FFFFFF", command=change_background_to_blue, height = 1, width=10, font=("Rethink Sans", 15), borderwidth=0, highlightthickness=0)
 blueBackgroundButton.place(x=100,y=150)
 redBackgroundButton = tk.Button(settingsFrameBorder, text="Red", bg="#7A0303", fg="#FFFFFF", command=change_background_to_red, height = 1, width=10, font=("Rethink Sans", 15), borderwidth=0, highlightthickness=0)
@@ -912,9 +942,11 @@ greenBackgroundButton.place(x=100,y=188)
 purpleBackgroundButton = tk.Button(settingsFrameBorder, text="Purple", bg="#9971B6", fg="#FFFFFF", command=change_background_to_purple, height = 1, width=10, font=("Rethink Sans", 15), borderwidth=0, highlightthickness=0)
 purpleBackgroundButton.place(x=218,y=188)
 
+#// Change Font Label and Buttons
 changeFontLabel = tk.Label(settingsFrameBorder, text="Font:", bg="#020E53", fg="#FFFFFF", font=("Rethink Sans", 20))
 changeFontLabel.place(x=550,y=100)
 
+#// Change Font Functions
 def change_font_to_rethink_sans():
     for frame in (root, createTasksFrame, viewTasksFrame, rewardsFrame, settingsFrame, taskView, taskFinal):
         for widget in frame.winfo_children():
@@ -954,6 +986,7 @@ def change_font_to_times_new_roman():
             except Exception:
                 pass
 
+#// Change Font Buttons
 rethinkSansButton = tk.Button(settingsFrameBorder, text="Rethink Sans", bg="#020E53", fg="#FFFFFF", height = 1, width=15, font=("Rethink Sans", 14), borderwidth=0, highlightthickness=0, command=change_font_to_rethink_sans)
 rethinkSansButton.place(x=500,y=150)
 gillSansButton = tk.Button(settingsFrameBorder, text="Gill Sans", bg="#020E53", fg="#FFFFFF", height = 1, width=15, font=("Gill Sans", 15), borderwidth=0, highlightthickness=0, command=change_font_to_gill_sans)
@@ -961,5 +994,6 @@ gillSansButton.place(x=500,y=192)
 timesNewRomanButton = tk.Button(settingsFrameBorder, text="Times New Roman", bg="#020E53", fg="#FFFFFF", height = 1, width=15, font=("Times New Roman", 15), borderwidth=0, highlightthickness=0,command=change_font_to_times_new_roman)
 timesNewRomanButton.place(x=500,y=230)
 
+#// Start with Home Frame Raised
 root.tkraise()
 root.mainloop()
