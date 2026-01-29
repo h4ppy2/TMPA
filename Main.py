@@ -51,7 +51,7 @@ createTasksFrame = tk.Frame(mainFrame)
 createTasksFrame.place(relx=0,rely=0,relwidth=1,relheight=1)
 imageBG = Label(createTasksFrame, image = bg1)
 imageBG.place(x=0,y=0)
-bar1 = tk.Canvas(createTasksFrame, bg="#6F7E8F",height=65, width=1744, highlightbackground="#424141")
+bar1 = tk.Canvas(createTasksFrame, bg="#6F7E8F",height=65, width=1744, highlightbackground="#000000")
 bar1.place(x=88,y=2)
 borderBackground = tk.Canvas(bar1, height=45,width=132,bg="#FFFFFF")
 borderBackground.place(x=4,y=9)
@@ -211,7 +211,7 @@ viewTasksFrame.place(relx=0,rely=0,relwidth=1,relheight=1)
 imageBG = Label(viewTasksFrame, image = bg1)
 imageBG.place(x=0,y=0)
 
-bar2 = tk.Canvas(viewTasksFrame, bg="#6F7E8F",height=65, width=1744, highlightbackground="#424141")
+bar2 = tk.Canvas(viewTasksFrame, bg="#6F7E8F",height=65, width=1744, highlightbackground="#000000")
 bar2.place(x=88,y=2)
 borderBackground = tk.Canvas(bar2, height=45,width=132,bg="#FFFFFF")
 borderBackground.place(x=4,y=9)
@@ -318,7 +318,7 @@ rewardsFrame = tk.Frame(mainFrame)
 rewardsFrame.place(relx=0,rely=0,relwidth=1,relheight=1)
 imageBG = Label(rewardsFrame, image = bg1)
 imageBG.place(x=0,y=0)
-bar3 = tk.Canvas(rewardsFrame, bg="#6F7E8F",height=65, width=1744, highlightbackground="#424141")
+bar3 = tk.Canvas(rewardsFrame, bg="#6F7E8F",height=65, width=1744, highlightbackground="#000000")
 bar3.place(x=88,y=2)
 borderBackground = tk.Canvas(bar3, height=45,width=132,bg="#FFFFFF")
 borderBackground.place(x=4,y=9)
@@ -392,11 +392,11 @@ tokenImageFile = tokenImageFile.subsample(10,10)
 tokenImage = Label(rewardsFrame, image=tokenImageFile, width=50, height=50, bg="#6F7E8F", borderwidth=0, highlightthickness=0, fg="#6F7E8F")
 tokenImage.place(x=1580,y=10)
 
-slotMachineOne = tk.Canvas(rewardsFrame, bg="#A8A6A6", height=350,width=200, borderwidth=1, highlightthickness=2, highlightbackground="#020E53")
+slotMachineOne = tk.Canvas(rewardsFrame, bg="#6F7E8F", height=350,width=200, borderwidth=1, highlightthickness=1, highlightbackground="#081552")
 slotMachineOne.place(x=600,y=200)
-slotMachineTwo = tk.Canvas(rewardsFrame, bg="#A8A6A6", height=350,width=200, borderwidth=1, highlightthickness=2, highlightbackground="#020E53")
+slotMachineTwo = tk.Canvas(rewardsFrame, bg="#6F7E8F", height=350,width=200, borderwidth=1, highlightthickness=1, highlightbackground="#081552")
 slotMachineTwo.place(x=850,y=200)
-slotMachineThree = tk.Canvas(rewardsFrame, bg="#A8A6A6", height=350,width=200, borderwidth=1, highlightthickness=2, highlightbackground="#020E53")
+slotMachineThree = tk.Canvas(rewardsFrame, bg="#6F7E8F", height=350,width=200, borderwidth=1, highlightthickness=1, highlightbackground="#081552")
 slotMachineThree.place(x=1100,y=200)
 
 appleImage = PhotoImage(file="appleImage.png")
@@ -410,20 +410,22 @@ bananaImage = bananaImage.subsample(4,4)
 strawberryImage = PhotoImage(file="strawberryImage.png")
 strawberryImage = strawberryImage.subsample(4,4)
 
-slotMachineLabelOne = tk.Label(slotMachineOne, image=appleImage, bg="#A8A6A6", borderwidth=0, highlightthickness=0)
+slotMachineLabelOne = tk.Label(slotMachineOne, image=appleImage, bg="#6F7E8F", borderwidth=0, highlightthickness=0)
 slotMachineLabelOne.place(x=40,y=90)
-slotMachineLabelTwo = tk.Label(slotMachineTwo, image=orangeImage, bg="#A8A6A6", borderwidth=0, highlightthickness=0)
+slotMachineLabelTwo = tk.Label(slotMachineTwo, image=orangeImage, bg="#6F7E8F", borderwidth=0, highlightthickness=0)
 slotMachineLabelTwo.place(x=40,y=90)
-slotMachineLabelThree = tk.Label(slotMachineThree, image=lemonImage, bg="#A8A6A6", borderwidth=0, highlightthickness=0)
+slotMachineLabelThree = tk.Label(slotMachineThree, image=lemonImage, bg="#6F7E8F", borderwidth=0, highlightthickness=0)
 slotMachineLabelThree.place(x=40,y=90)
 
 betAmountVar = IntVar()
 betAmountVar.set(1)
 
-betAmountLabel = tk.Label(rewardsFrame, height=1, width=12, fg="#FFFFFF", bg="#081552", text="Bet Amount:", font=("Rethink Sans",15))
-betAmountLabel.place(x=500,y=600)
+betAmountLabel = tk.Label(rewardsFrame, height=1, width=12, fg="#FFFFFF", bg="#081552", text="Bet Amount:", font=("Rethink Sans",15), borderwidth=1, highlightthickness=1, highlightcolor="#FFFFFF")
+betAmountLabel.place(x=600,y=600)
+betAmountEntryBorder = tk.Canvas(rewardsFrame, height=30,width=70,bg="#FFFFFF")
+betAmountEntryBorder.place(x=764,y=599)
 betAmountEntry = tk.Entry(rewardsFrame, width=5, fg="#FFFFFF", bg="#081552", textvariable=betAmountVar, font=("Rethink Sans",17),borderwidth=0, highlightthickness=0, justify="center")
-betAmountEntry.place(x=665,y=600)
+betAmountEntry.place(x=765,y=600)
 
 #// Spin Slots Function
 def spin_slots():
@@ -444,6 +446,8 @@ def spin_slots():
         tokenVar.set(tokenVar.get() * 2)
     tokenVar.set(tokenVar.get()-betAmountVar.get())
 
+spinButtonBorder = tk.Canvas(rewardsFrame, height=67,width=192,bg="#FFFFFF")
+spinButtonBorder.place(x=854,y=599)
 spinButton = tk.Button(rewardsFrame, text="SPIN", bg="#020E53", fg="#FFFFFF", height=1,width=10, font=("Rethink Sans", 25), borderwidth=0,highlightthickness=0, command=spin_slots)
 spinButton.place(x=855,y=600)
 
@@ -716,7 +720,6 @@ def change_background_to_red():
     homeButtonBackgroundOne.config(bg="#470101")
     homeButtonBackgroundTwo.config(bg="#470101")
     homeButtonBackgroundThree.config(bg="#470101")
-    
     prefferredBackgroundColor = "red"
     
     db = None
@@ -791,7 +794,6 @@ def change_background_to_green():
     homeButtonBackgroundOne.config(bg="#01470A")
     homeButtonBackgroundTwo.config(bg="#01470A")
     homeButtonBackgroundThree.config(bg="#01470A")
-    
     prefferredBackgroundColor = "green"
     
     db = None
@@ -859,7 +861,6 @@ def change_background_to_purple():
             except Exception:
                 pass
     
-
     exitButton.config(bg="#7A0303")
     betAmountLabel.config(bg="#2D0147")
     homeButtonOne.config(bg="#2D0147")
@@ -868,9 +869,8 @@ def change_background_to_purple():
     homeButtonBackgroundOne.config(bg="#2D0147")
     homeButtonBackgroundTwo.config(bg="#2D0147")
     homeButtonBackgroundThree.config(bg="#2D0147")
-    
     prefferredBackgroundColor = "purple"
-    
+
     db = None
     cursor = None
     try:
